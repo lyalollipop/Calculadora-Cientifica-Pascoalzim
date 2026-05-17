@@ -1,0 +1,103 @@
+program CalculadoraCientifica;
+uses crt;
+
+var
+  opcao: integer;
+  num1, num2, resultado: real;
+
+{ Função para calcular o Fatorial (apenas números inteiros) }
+function Fatorial(n: integer): longint;
+begin
+  if (n = 0) or (n = 1) then
+    Fatorial := 1
+  else
+    Fatorial := n * Fatorial(n - 1);
+end;
+
+begin
+  repeat
+    clrscr;
+    writeln('=========================================');
+    writeln('        CALCULADORA CIENTIFICA           ');
+    writeln('=========================================');
+    writeln(' [1]  Soma (+)          [2] Subtracao (-)');
+    writeln(' [3]  Multiplicacao (*) [4] Divisao (/)');
+    writeln(' [5]  Potencia (x^y)    [6] Raiz Quadrada');
+    writeln(' [7]  Seno (sin)        [8] Cosseno (cos)');
+    writeln(' [9]  Tangente (tan)    [10] Porcentagem (%)');
+    writeln(' [11] Fatorial (n!)     [0] Sair');
+    writeln('=========================================');
+    write('Escolha uma opcao: ');
+    readln(opcao);
+
+    if (opcao >= 1) and (opcao <= 11) then
+    begin
+      clrscr;
+      writeln('--- Executando Operacao ---');
+      
+      { Leitura dos dados dependendo da operação }
+      if opcao in [1, 2, 3, 4, 5] then
+      begin
+        write('Digite o 1o numero: ');
+        readln(num1);
+        write('Digite o 2o numero: ');
+        readln(num2);
+      end
+      else if opcao in [6, 7, 8, 9, 11] then
+      begin
+        write('Digite o numero/angulo: ');
+        readln(num1);
+      end
+      else if opcao = 10 then
+      begin
+        write('Digite o valor total: ');
+        readln(num1);
+        write('Digite a taxa da porcentagem (ex: 20 para 20%): ');
+        readln(num2);
+      end;
+
+      { Processamento das Operações }
+      case opcao of
+        1: resultado := num1 + num2;
+        2: resultado := num1 - num2;
+        3: resultado := num1 * num2;
+        4: 
+          if num2 <> 0 then 
+            resultado := num1 / num2
+          else 
+            writeln('Erro: Divisao por zero!');
+        5: resultado := exp(num2 * ln(num1)); { x elevado a y }
+        6: 
+          if num1 >= 0 then 
+            resultado := sqrt(num1)
+          else 
+            writeln('Erro: Raiz de numero negativo!');
+        7: resultado := sin(num1); { Nota: O Pascal calcula em Radianos }
+        8: resultado := cos(num1);
+        9: resultado := sin(num1) / cos(num1);
+        10: resultado := (num1 * num2) / 100;
+        11: 
+          if (num1 >= 0) and (frac(num1) = 0) then
+            resultado := Fatorial(trunc(num1))
+          else
+            writeln('Erro: Fatorial requer inteiro positivo!');
+      end;
+
+      { Exibição do Resultado (se não houver erro de divisão por 0, etc.) }
+      if not ((opcao = 4) and (num2 = 0)) and not ((opcao = 6) and (num1 < 0)) and not ((opcao = 11) and ((num1 < 0) or (frac(num1) <> 0))) then
+      begin
+        writeln('---------------------------');
+        writeln('RESULTADO = ', resultado:0:4);
+        writeln('---------------------------');
+      end;
+
+      writeln('Pressione ENTER para voltar ao menu...');
+      readln;
+    end;
+
+  until opcao = 0;
+
+  clrscr;
+  writeln('Calculadora encerrada. Ate logo!');
+  delay(1500);
+end.
